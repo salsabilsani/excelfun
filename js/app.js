@@ -30,7 +30,7 @@ function save(){
 
 async function syncCloud(){
   const u=user();if(!u)return;
-  if(u.role==='teacher'){
+  if(u.role==='teacher'||u.role==='admin'){
     const mats=await getDocs(collection(firestoreDb,'materials'));
     const keepM=new Set(db.materials.map(m=>m.id));
     for(const snap of mats.docs){if(!keepM.has(snap.id))await deleteDoc(snap.ref)}
@@ -195,7 +195,15 @@ function render(){
   if(!current&&view!=='auth')view='landing';
   if(view==='landing')content=landing();
   else if(view==='auth')content=authPage();
-  else if(view==='student'||view==='teacher')content=dashboard();
+  else if(view==='student'||view==='teacher'){
+  if(current.role==='admin'){
+    content=teacherDash();
+    }else if(current.role==='teacher'){
+      content=teacherDash();
+    }else{
+      content=dashboard();
+    }
+  }
   else if(view==='materials')content=materials();
   else if(view.startsWith('material:'))content=openMaterial(view.split(':')[1]);
   else if(view==='practice')content=`<main class="container main"><div class="panel quiz-card"><h1>Latihan ExcelFun</h1><p>Pilih jenis latihan yang ingin kamu kerjakan. Latihan campuran berisi soal dari semua materi.</p><div class="feature-grid" style="grid-template-columns:repeat(2,1fr)"><div class="feature"><h3>Latihan campuran</h3><p>${db.questions.length} soal dari berbagai topik.</p>${btn('Mulai latihan','primary','start-quiz')}</div><div class="feature"><h3>Latihan per materi</h3><p>Pilih topik dari halaman materi lalu klik Latihan topik ini.</p>${btn('Lihat materi','soft','materials')}</div></div></div></main>`;
