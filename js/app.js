@@ -87,6 +87,27 @@ function isStaff(role){return role==='teacher'||role==='admin'}
 function esc(s=''){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function btn(text,cls='primary',onclick){return `<button class="${cls}" data-action="${onclick}">${text}</button>`}
 
+const adminStyleId='excelfun-admin-dashboard-style';
+if(!document.getElementById(adminStyleId)){
+  const style=document.createElement('style');
+  style.id=adminStyleId;
+  style.textContent=`
+.admin-main{max-width:1320px;margin:0 auto;padding:28px 30px 48px;box-sizing:border-box}
+.admin-welcome{margin-bottom:28px}
+.admin-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-bottom:38px}
+.admin-stat{display:flex;align-items:center;gap:16px;padding:22px;min-width:0;border-radius:18px}
+.admin-stat-icon{width:46px;height:46px;display:grid;place-items:center;border-radius:14px;background:#edf5ef;color:#26784f;font-size:22px;flex-shrink:0}
+.admin-stat strong{display:block;font-size:28px;line-height:1.2}
+.admin-stat span:not(.admin-stat-icon){display:block;color:#718078;font-size:13px;margin-top:5px}
+.admin-section{margin-top:34px}
+.admin-section .section-title{margin-bottom:20px}
+.admin-tools{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.admin-tool{display:flex;flex-direction:column;align-items:flex-start;min-height:230px;padding:24px;border-radius:18px;box-sizing:border-box}
+.admin-tool-icon{width:44px;height:44px;display:grid;place-items:center;border-radius:13px;background:#edf5ef;color:#26784f;font-size:22px}
+.admin-tool h3{margin:18px 0 8px}
+.admin-tool p{margin:0 0 22px;line-height:1.6;flex:1;color:#718078}
+.admin-role-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.admin-role-card{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:24px;border-radius:18px}
 .admin-role-card h3{margin:0 0 8px}
 .admin-role-card p{margin:0;line-height:1.6;color:#718078}
 .admin-role-card button{flex-shrink:0}
@@ -142,28 +163,6 @@ function dashboard(studentMode=false){
   }
   return `<main class="container main"><div class="welcome"><div><h1>Halo, ${esc(u.name)}! 👋</h1><p>${studentMode?'Mode pratinjau tampilan siswa.':'Selamat datang kembali. Siap belajar Excel hari ini?'}</p></div><span class="badge green">Siswa${studentMode?' · Pratinjau':''}</span></div>${`<div class="statgrid"><div class="panel stat"><div class="stat-symbol">✎</div><div><div class="stat-number">${mine.length}</div><div class="stat-label">Latihan selesai</div></div></div><div class="panel stat"><div class="stat-symbol">%</div><div><div class="stat-number">${avg}%</div><div class="stat-label">Rata-rata nilai</div></div></div><div class="panel stat"><div class="stat-symbol">▤</div><div><div class="stat-number">${db.materials.filter(m=>m.published!==false).length}</div><div class="stat-label">Materi tersedia</div></div></div></div><div class="twocol"><section><div class="section-title"><div><h2>Mulai belajar</h2><p>Pilih kegiatan yang ingin kamu lakukan.</p></div></div><div class="feature-grid" style="grid-template-columns:repeat(2,1fr)"><div class="feature"><div class="feature-icon">▤</div><h3>Materi</h3><p>Lihat semua materi ExcelFun.</p><div style="margin-top:15px">${btn('Lihat materi','primary','materials')}</div></div><div class="feature"><div class="feature-icon">✎</div><h3>Latihan</h3><p>Kerjakan soal dan cek pemahamanmu.</p><div style="margin-top:15px">${btn('Mulai latihan','soft','practice')}</div></div></div></section><section><div class="section-title"><div><h2>Aktivitas terakhir</h2></div></div><div class="panel">${latest?`<div class="history-item"><div><strong>Latihan ExcelFun</strong><div class="small muted">${new Date(latest.date).toLocaleString('id-ID')}</div></div><span class="badge green">${latest.score}%</span></div>${btn('Lihat riwayat','outline','history')}`:`<div class="empty">Belum ada aktivitas.<br>Yuk, mulai latihan pertamamu!</div>${btn('Mulai latihan','primary','practice')}`}</div></section></div>`}</main>`;
 }
-  const adminStyleId='excelfun-admin-dashboard-style';
-if(!document.getElementById(adminStyleId)){
-  const style=document.createElement('style');
-  style.id=adminStyleId;
-  style.textContent=`
-.admin-main{max-width:1320px;margin:0 auto;padding:28px 30px 48px;box-sizing:border-box}
-.admin-welcome{margin-bottom:28px}
-.admin-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-bottom:38px}
-.admin-stat{display:flex;align-items:center;gap:16px;padding:22px;min-width:0;border-radius:18px}
-.admin-stat-icon{width:46px;height:46px;display:grid;place-items:center;border-radius:14px;background:#edf5ef;color:#26784f;font-size:22px;flex-shrink:0}
-.admin-stat strong{display:block;font-size:28px;line-height:1.2}
-.admin-stat span:not(.admin-stat-icon){display:block;color:#718078;font-size:13px;margin-top:5px}
-.admin-section{margin-top:34px}
-.admin-section .section-title{margin-bottom:20px}
-.admin-tools{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
-.admin-tool{display:flex;flex-direction:column;align-items:flex-start;min-height:230px;padding:24px;border-radius:18px;box-sizing:border-box}
-.admin-tool-icon{width:44px;height:44px;display:grid;place-items:center;border-radius:13px;background:#edf5ef;color:#26784f;font-size:22px}
-.admin-tool h3{margin:18px 0 8px}
-.admin-tool p{margin:0 0 22px;line-height:1.6;flex:1;color:#718078}
-.admin-role-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
-.admin-role-card{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:24px;border-radius:18px}
-.admin-role-card{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:24px;border-radius:18px}
 
 function adminDashboard(){
   const users=Array.isArray(db.users)?db.users:[];
@@ -315,51 +314,19 @@ function authPage(){
 function render(){
   current=user();
   let content='';
-
   if(!current&&view!=='auth')view='landing';
 
   if(view==='landing')content=landing();
   else if(view==='auth')content=authPage();
-
-  // ADMIN
-  else if(view==='admin'){
-    content=adminDashboard();
-  }
-
-  // DASHBOARD GURU
-  else if(view==='teacher'){
-    content=`<main class="container main">
-      <div class="welcome">
-        <div>
-          <h1>Dashboard Guru ExcelFun</h1>
-          <p>Kelola materi, bank soal, dan hasil belajar siswa.</p>
-        </div>
-        <span class="badge green">Guru</span>
-      </div>
-      ${teacherDash()}
-    </main>`;
-  }
-
-  // MODE SISWA
-  else if(view==='student-view'){
-    content=dashboard(true);
-  }
-  else if(view==='student'){
-    content=dashboard();
-  }
-
+  else if(view==='admin')content=adminDashboard();
+  else if(view==='student-view')content=dashboard(true);
   else if(view==='manage-users')content=adminUsers();
+  else if(view==='student'||view==='teacher')content=dashboard();
   else if(view==='materials')content=materials();
   else if(view.startsWith('material:'))content=openMaterial(view.split(':')[1]);
-  else if(view==='practice')content=`<main class="container main">
-    <div class="panel quiz-card">
-      <h1>Latihan ExcelFun</h1>
-      <p>Pilih latihan yang ingin kamu kerjakan.</p>
-      ${btn('Mulai latihan','primary','start-quiz')}
-    </div>
-  </main>`;
+  else if(view==='practice')content=`<main class="container main"><div class="panel quiz-card"><h1>Latihan ExcelFun</h1><p>Pilih jenis latihan yang ingin kamu kerjakan. Latihan campuran berisi soal dari semua materi.</p><div class="feature-grid" style="grid-template-columns:repeat(2,1fr)"><div class="feature"><h3>Latihan campuran</h3><p>${db.questions.length} soal dari berbagai topik.</p>${btn('Mulai latihan','primary','start-quiz')}</div><div class="feature"><h3>Latihan per materi</h3><p>Pilih topik dari halaman materi lalu klik Latihan topik ini.</p>${btn('Lihat materi','soft','materials')}</div></div></div></main>`;
   else if(view==='quiz')content=quiz();
-  else if(view==='results')content=lastResult?results():teacherResults();
+  else if(view==='results')content=lastResult?results():(isStaff(user().role)?teacherResults():dashboard());
   else if(view==='history')content=history();
   else if(view.startsWith('review:'))content=review(view.split(':')[1]);
   else if(view==='manage-materials')content=teacherMaterials();
@@ -500,8 +467,7 @@ function handleAction(action){
     if(requireRole('teacher')){window.questionEditing=Number(action.split(':')[1]);setView('question-form')}
     return;
   }
-
-  if(action.startsWith('delete-question:')){
+    if(action.startsWith('delete-question:')){
     if(requireRole('teacher')){
       let idx=Number(action.split(':')[1]);
       if(confirm('Hapus soal ini?')){db.questions.splice(idx,1);save();render()}
@@ -616,7 +582,6 @@ $('#app').addEventListener('change',async e=>{
     }
     return;
   }
-
   if(e.target.name==='quizanswer'){
     let idx=Number(e.target.value);
     quizAnswers[quizIndex]=idx;
