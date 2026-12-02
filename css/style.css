@@ -4,3 +4,105 @@
 @media(max-width:560px){.container{width:min(100% - 26px,1120px)}.topbar{height:auto}.topbar-inner{min-height:70px;flex-wrap:wrap;padding:12px 0}.toplinks{width:100%;justify-content:flex-start;overflow-x:auto}.toplinks button{white-space:nowrap}.hero{padding:25px 20px;margin-top:18px;border-radius:21px}.hero h1{font-size:2.3rem}.feature-grid,.topic-grid,.statgrid,.form-row{grid-template-columns:1fr}.main{padding-top:22px}.panel,.feature{padding:17px}.section-title{align-items:flex-start;flex-direction:column}.history-item{align-items:flex-start;flex-direction:column}.authbox{padding:22px}.actions button{flex:1}}
 
 .authbox .notice{margin:12px 0;padding:12px 14px;border-radius:12px;background:#fff4d9;color:#785913;border:1px solid #f1dfaa}.authbox button[type=submit]{margin-top:10px}.password-toggle{margin-left:8px}
+
+/* ===== DASHBOARD GURU ===== */
+
+.teacher-dashboard {
+  width: 100%;
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 28px 30px 48px;
+  box-sizing: border-box;
+}
+
+/* Statistik guru */
+.teacher-dashboard .teacher-statgrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+  margin-bottom: 42px;
+}
+
+.teacher-dashboard .teacher-statgrid .stat {
+  min-width: 0;
+  min-height: 120px;
+  padding: 24px;
+  box-sizing: border-box;
+  border-radius: 18px;
+}
+
+/* Judul pengelolaan */
+.teacher-dashboard .teacher-section-title {
+  margin: 0 0 22px;
+}
+
+.teacher-dashboard .teacher-section-title h2 {
+  margin-bottom: 8px;
+}
+
+.teacher-dashboard .teacher-section-title p {
+  margin: 0;
+  line-height: 1.6;
+}
+
+/* Kartu pengelolaan */
+.teacher-dashboard .teacher-feature-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+  align-items: stretch;
+}
+
+.teacher-dashboard .teacher-feature {
+  min-width: 0;
+  min-height: 230px;
+  padding: 26px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  border-radius: 18px;
+}
+
+.teacher-dashboard .teacher-feature h3 {
+  margin: 22px 0 10px;
+}
+
+.teacher-dashboard .teacher-feature p {
+  margin: 0;
+  line-height: 1.65;
+  flex: 1;
+}
+
+.teacher-dashboard .teacher-feature-action {
+  margin-top: 24px;
+}
+
+/* Tablet */
+@media (max-width: 950px) {
+  .teacher-dashboard .teacher-statgrid,
+  .teacher-dashboard .teacher-feature-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* HP */
+@media (max-width: 600px) {
+  .teacher-dashboard {
+    padding: 20px 16px 36px;
+  }
+
+  .teacher-dashboard .teacher-statgrid,
+  .teacher-dashboard .teacher-feature-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .teacher-dashboard .teacher-statgrid .stat {
+    min-height: 100px;
+  }
+
+  .teacher-dashboard .teacher-feature {
+    min-height: 200px;
+    padding: 22px;
+  }
+}
