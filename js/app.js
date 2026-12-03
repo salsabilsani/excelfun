@@ -555,9 +555,9 @@ function handleAction(action){
   if(action.startsWith('practice-topic:')){
     if(requireRole('student'))startQuiz(action.split(':')[1]);
     return;
+  }
 
-      }
-        if(action.startsWith('review:')){
+  if(action.startsWith('review:')){
     if(requireRole('student'))setView(action);
     return;
   }
