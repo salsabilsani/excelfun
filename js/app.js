@@ -86,7 +86,6 @@ function user(){return db.users.find(u=>u.id===session)||null}
 function isStaff(role){return role==='teacher'||role==='admin'}
 function esc(s=''){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function btn(text,cls='primary',onclick){return `<button class="${cls}" data-action="${onclick}">${text}</button>`}
-
 const adminStyleId='excelfun-admin-dashboard-style';
 if(!document.getElementById(adminStyleId)){
   const style=document.createElement('style');
@@ -128,9 +127,29 @@ if(!document.getElementById(adminStyleId)){
 
 function nav(){
   const u=user();
-  if(!u)return `<header class="topbar"><div class="container topbar-inner"><div class="brand"><span class="brand-icon">EF</span> ExcelFun</div><div class="toplinks"><button data-action="scroll-about">Tentang</button><button data-action="guide">Petunjuk Web</button><button data-action="developer">Info Pengembang</button>${btn('Masuk','outline','login')}${btn('Daftar','primary','register')}</div></div></header>`;
 
+  // Navbar untuk pengguna yang belum login
+  if(!u){
+    return `
+      <header class="topbar">
+        <div class="container topbar-inner">
+          <div class="brand">
+            <span class="brand-icon">EF</span> ExcelFun
+          </div>
+
+          <div class="toplinks">
+            <button data-action="scroll-about">Tentang</button>
+            ${btn('Masuk','outline','login')}
+            ${btn('Daftar','primary','register')}
+          </div>
+        </div>
+      </header>
+    `;
+  }
+
+  // Navbar untuk pengguna yang sudah login
   let links=[];
+
   if(u.role==='admin'){
     links=[
       ['admin','Dashboard Admin'],
@@ -139,26 +158,102 @@ function nav(){
       ['manage-users','Kelola Akun'],
       ['manage-materials','Materi'],
       ['manage-questions','Bank Soal'],
-      ['results','Hasil Siswa'],
-      ['guide','Petunjuk'],
-      ['developer','Pengembang']
+      ['results','Hasil Siswa']
     ];
   }else if(u.role==='teacher'){
-    links=[['teacher','Dashboard'],['manage-materials','Kelola Materi'],['manage-questions','Kelola Soal'],['results','Hasil Siswa'],['guide','Petunjuk'],['developer','Pengembang']];
+    links=[
+      ['teacher','Dashboard'],
+      ['manage-materials','Kelola Materi'],
+      ['manage-questions','Kelola Soal'],
+      ['results','Hasil Siswa']
+    ];
   }else{
-    links=[['student','Dashboard'],['materials','Materi'],['practice','Latihan'],['history','Riwayat'],['guide','Petunjuk'],['developer','Pengembang']];
+    links=[
+      ['student','Dashboard'],
+      ['materials','Materi'],
+      ['practice','Latihan'],
+      ['history','Riwayat']
+    ];
   }
 
-  return `<header class="topbar"><div class="container topbar-inner"><div class="brand"><span class="brand-icon">EF</span> ExcelFun</div><div class="toplinks">${links.map(([v,t])=>`<button class="${view===v?'active':''}" data-action="${v}">${t}</button>`).join('')}</div><div class="profile-chip"><span class="avatar">${esc((u.name||'U').slice(0,1).toUpperCase())}</span><span>${esc((u.name||'Pengguna').split(' ')[0])} · ${u.role==='admin'?'Admin':u.role==='teacher'?'Guru':'Siswa'}</span>${btn('Keluar','outline','logout')}</div></div></header>`;
+  return `
+    <header class="topbar">
+      <div class="container topbar-inner">
+        <div class="brand">
+          <span class="brand-icon">EF</span> ExcelFun
+        </div>
+
+        <div class="toplinks">
+          ${links.map(([action,label])=>`
+            <button
+              class="${view===action?'active':''}"
+              data-action="${action}">
+              ${label}
+            </button>
+          `).join('')}
+        </div>
+
+        <div class="profile-chip">
+          <span class="avatar">
+            ${esc((u.name||'U').slice(0,1).toUpperCase())}
+          </span>
+
+          <span>
+            ${esc((u.name||'Pengguna').split(' ')[0])}
+            ·
+            ${u.role==='admin'?'Admin':u.role==='teacher'?'Guru':'Siswa'}
+          </span>
+
+          ${btn('Keluar','outline','logout')}
+        </div>
+      </div>
+    </header>
+  `;
+}
+
+function footer(){
+  return `
+    <footer class="site-footer">
+      <div class="container footer-inner">
+
+        <div class="footer-brand">
+          <div class="brand">
+            <span class="brand-icon">EF</span>
+            ExcelFun
+          </div>
+
+          <p>
+            E-modul interaktif untuk belajar
+            rumus dasar Microsoft Excel.
+          </p>
+        </div>
+
+        <div class="footer-links">
+          <button data-action="guide">
+            Petunjuk Web
+          </button>
+
+          <button data-action="developer">
+            Info Pengembang
+          </button>
+        </div>
+
+        <div class="footer-bottom">
+          © 2026 ExcelFun · Media Pembelajaran
+        </div>
+
+      </div>
+    </footer>
+  `;
 }
 
 function landing(){
-  return `<main class="container"><section class="hero"><div><div class="eyebrow">Media belajar interaktif</div><h1>Belajar Excel<br>jadi lebih seru.</h1><p>Kenali fitur dan rumus dasar Microsoft Excel melalui materi ringkas, contoh, serta latihan yang bisa kamu kerjakan sesuai kecepatan belajarmu.</p><div class="hero-actions">${btn('Masuk ke ExcelFun','primary','login')}${btn('Buat akun','outline','register')}</div></div><div class="hero-art"><div class="sheet"><div class="sheet-title">Contoh lembar kerja</div><table><tr><th></th><th>A</th><th>B</th><th>C</th></tr><tr><td>1</td><td>Nama</td><td>Nilai</td><td>Hasil</td></tr><tr><td>2</td><td>Ani</td><td>85</td><td>✓</td></tr><tr><td>3</td><td>Budi</td><td>90</td><td>✓</td></tr><tr><td>4</td><td>Siti</td><td>75</td><td>✓</td></tr></table><div style="margin-top:12px;color:#26784f;font-weight:800">Σ =SUM(B2:B4)</div></div></div></section><section class="landing-sections" id="about"><div class="section-title"><div><h2>Belajar dengan cara yang sederhana</h2><p>Mulai dari konsep dasar, lalu coba langsung lewat latihan.</p></div></div><div class="feature-grid"><article class="feature"><div class="feature-icon">▤</div><h3>Materi ringkas</h3><p>Pelajari konsep Excel melalui penjelasan dan contoh sederhana.</p></article><article class="feature"><div class="feature-icon">✎</div><h3>Latihan interaktif</h3><p>Uji pemahaman melalui soal pilihan ganda dan feedback.</p></article><article class="feature"><div class="feature-icon">↗</div><h3>Pantau hasil belajar</h3><p>Lihat nilai dan riwayat latihan setelah masuk akun.</p></article></div></section></main><footer class="footer"><div>ExcelFun · Belajar Excel Jadi Seru</div><div class="footer-links"><button data-action="guide">Petunjuk Penggunaan</button><button data-action="developer">Info Pengembang</button></div></footer>`;
+  return `<main class="container"><section class="hero"><div><div class="eyebrow">Media belajar interaktif</div><h1>Belajar Excel<br>jadi lebih seru.</h1><p>Kenali fitur dan rumus dasar Microsoft Excel melalui materi ringkas, contoh, serta latihan yang bisa kamu kerjakan sesuai kecepatan belajarmu.</p><div class="hero-actions">${btn('Masuk ke ExcelFun','primary','login')}${btn('Buat akun','outline','register')}</div></div><div class="hero-art"><div class="sheet"><div class="sheet-title">Contoh lembar kerja</div><table><tr><th></th><th>A</th><th>B</th><th>C</th></tr><tr><td>1</td><td>Nama</td><td>Nilai</td><td>Hasil</td></tr><tr><td>2</td><td>Ani</td><td>85</td><td>✓</td></tr><tr><td>3</td><td>Budi</td><td>90</td><td>✓</td></tr><tr><td>4</td><td>Siti</td><td>75</td><td>✓</td></tr></table><div style="margin-top:12px;color:#26784f;font-weight:800">Σ =SUM(B2:B4)</div></div></div></section><section class="landing-sections" id="about"><div class="section-title"><div><h2>Belajar dengan cara yang sederhana</h2><p>Mulai dari konsep dasar, lalu coba langsung lewat latihan.</p></div></div><div class="feature-grid"><article class="feature"><div class="feature-icon">▤</div><h3>Materi ringkas</h3><p>Pelajari konsep Excel melalui penjelasan dan contoh sederhana.</p></article><article class="feature"><div class="feature-icon">✎</div><h3>Latihan interaktif</h3><p>Uji pemahaman melalui soal pilihan ganda dan feedback.</p></article><article class="feature"><div class="feature-icon">↗</div><h3>Pantau hasil belajar</h3><p>Lihat nilai dan riwayat latihan setelah masuk akun.</p></article></div></section></main>`;
 }
 
 function guidePage(){
   return `<main class="container main info-page">
-    <div class="info-heading"><div class="eyebrow">Panduan penggunaan</div><h1>Petunjuk Web ExcelFun</h1><p>Ikuti langkah-langkah berikut untuk menggunakan fitur ExcelFun.</p></div>
+    <div class="info-heading"><div class="eyebrow">Panduan penggunaan</div><h1>Petunjuk ExcelFun</h1><p>Ikuti langkah-langkah berikut untuk menggunakan fitur ExcelFun.</p></div>
     <section class="panel info-section"><h2>1. Membuat akun dan masuk</h2><ol><li>Buka halaman ExcelFun, lalu pilih <strong>Daftar</strong> jika belum memiliki akun.</li><li>Isi nama lengkap, email, dan password sesuai petunjuk pada formulir.</li><li>Jika sudah memiliki akun, pilih <strong>Masuk</strong> dan gunakan email serta password yang terdaftar.</li><li>Setelah berhasil masuk, halaman dashboard akan menyesuaikan role akun.</li></ol></section>
     <section class="panel info-section"><h2>2. Menggunakan fitur Siswa</h2><ol><li>Pilih menu <strong>Materi</strong> untuk melihat materi pembelajaran yang tersedia.</li><li>Buka salah satu topik, baca penjelasan, dan pelajari contoh rumus.</li><li>Pilih menu <strong>Latihan</strong> untuk mengerjakan soal.</li><li>Pilih jawaban. Umpan balik akan membantu mengetahui apakah jawaban sudah tepat.</li><li>Buka menu <strong>Riwayat</strong> untuk melihat hasil latihan yang tersimpan pada akun.</li></ol></section>
     <section class="panel info-section"><h2>3. Menggunakan fitur Guru</h2><ol><li>Masuk menggunakan akun dengan role Guru.</li><li>Pilih <strong>Kelola Materi</strong> untuk menambah, mengubah, atau mengelola materi pembelajaran.</li><li>Pilih <strong>Kelola Soal</strong> untuk mengatur soal latihan.</li><li>Buka <strong>Hasil Siswa</strong> untuk melihat hasil latihan yang tersedia.</li></ol><p class="info-note">Menu yang tampil bergantung pada role akun dan izin yang diberikan pada sistem.</p></section>
@@ -176,8 +271,6 @@ function developerPage(){
   </main>`;
 }
 
-function dashboard(studentMode=false){
-  let u=user(),mine=db.attempts.filter(a=>a.uid===u.id),avg=mine.length?Math.round(mine.reduce((s,a)=>s+a.score,0)/mine.length):0,latest=mine[0];
   if(isStaff(u.role)&&!studentMode){
     if(u.role==='admin'&&view!=='teacher')return adminDashboard();
     const teacherHeading=u.role==='admin'?'Dashboard Guru · Mode Admin':'Dashboard Guru ExcelFun';
@@ -247,11 +340,6 @@ function adminUsers(){
 
 function teacherDash(){
   return `<div class="statgrid"><div class="panel stat"><div class="stat-symbol">▤</div><div><div class="stat-number">${db.materials.length}</div><div class="stat-label">Total materi</div></div></div><div class="panel stat"><div class="stat-symbol">?</div><div><div class="stat-number">${db.questions.length}</div><div class="stat-label">Total soal</div></div></div><div class="panel stat"><div class="stat-symbol">✓</div><div><div class="stat-number">${db.attempts.length}</div><div class="stat-label">Pengerjaan siswa</div></div></div></div><div class="section-title"><div><h2>Pengelolaan pembelajaran</h2><p>Tambah dan perbarui konten pembelajaran ExcelFun.</p></div></div><div class="feature-grid"><div class="feature"><div class="feature-icon">▤</div><h3>Materi</h3><p>Kelola topik dan konten materi.</p>${btn('Kelola materi','primary','manage-materials')}</div><div class="feature"><div class="feature-icon">?</div><h3>Bank soal</h3><p>Kelola pertanyaan latihan.</p>${btn('Kelola soal','soft','manage-questions')}</div><div class="feature"><div class="feature-icon">▣</div><h3>Hasil siswa</h3><p>Review hasil pengerjaan yang tersimpan.</p>${btn('Lihat hasil','outline','results')}</div></div>`;
-}
-
-function materials(){
-  let list=db.materials.filter(m=>m.published!==false);
-  return `<main class="container main"><div class="welcome"><div><h1>Materi pembelajaran</h1><p>Pelajari dasar-dasar Excel dari topik berikut.</p></div></div><div class="topic-grid">${list.map((m,i)=>`<article class="panel topic"><div class="iconbox">${esc(m.icon||'▤')}</div><h3>${esc(m.title)}</h3><p>${esc(m.short||'Materi pembelajaran ExcelFun')}</p><div class="topic-footer"><span class="badge">Materi ${i+1}</span>${btn('Pelajari','soft',`open-material:${m.id}`)}</div></article>`).join('')}</div></main>`;
 }
 
 function openMaterial(id){
@@ -360,7 +448,7 @@ function render(){
   else if(view==='results-teacher')content=teacherResults();
   else content=landing();
 
-  $('#app').innerHTML=nav()+content;
+  $('#app').innerHTML=nav()+content+footer();
 }
 
 function setView(v){
@@ -460,8 +548,7 @@ function handleAction(action){
     return;
 
       }
-
-  if(action.startsWith('review:')){
+        if(action.startsWith('review:')){
     if(requireRole('student'))setView(action);
     return;
   }
