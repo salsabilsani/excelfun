@@ -271,13 +271,22 @@ function developerPage(){
   </main>`;
 }
 
+function dashboard(studentMode=false){
+  const u = user();
+  if(!u) return landing();
+
+  const mine = db.attempts.filter(a => a.uid === u.id);
+  const avg = mine.length
+    ? Math.round(mine.reduce((sum, a) => sum + a.score, 0) / mine.length)
+    : 0;
+  const latest = mine[0] || null;
   if(isStaff(u.role)&&!studentMode){
     if(u.role==='admin'&&view!=='teacher')return adminDashboard();
     const teacherHeading=u.role==='admin'?'Dashboard Guru · Mode Admin':'Dashboard Guru ExcelFun';
     return `<main class="container main"><div class="welcome"><div><h1>${teacherHeading}</h1><p>Selamat datang di panel pengelolaan pembelajaran.</p></div><span class="badge green">${u.role==='admin'?'Admin':'Guru'}</span></div>${teacherDash()}</main>`;
   }
   return `<main class="container main"><div class="welcome"><div><h1>Halo, ${esc(u.name)}! 👋</h1><p>${studentMode?'Mode pratinjau tampilan siswa.':'Selamat datang kembali. Siap belajar Excel hari ini?'}</p></div><span class="badge green">Siswa${studentMode?' · Pratinjau':''}</span></div>${`<div class="statgrid"><div class="panel stat"><div class="stat-symbol">✎</div><div><div class="stat-number">${mine.length}</div><div class="stat-label">Latihan selesai</div></div></div><div class="panel stat"><div class="stat-symbol">%</div><div><div class="stat-number">${avg}%</div><div class="stat-label">Rata-rata nilai</div></div></div><div class="panel stat"><div class="stat-symbol">▤</div><div><div class="stat-number">${db.materials.filter(m=>m.published!==false).length}</div><div class="stat-label">Materi tersedia</div></div></div></div><div class="twocol"><section><div class="section-title"><div><h2>Mulai belajar</h2><p>Pilih kegiatan yang ingin kamu lakukan.</p></div></div><div class="feature-grid" style="grid-template-columns:repeat(2,1fr)"><div class="feature"><div class="feature-icon">▤</div><h3>Materi</h3><p>Lihat semua materi ExcelFun.</p><div style="margin-top:15px">${btn('Lihat materi','primary','materials')}</div></div><div class="feature"><div class="feature-icon">✎</div><h3>Latihan</h3><p>Kerjakan soal dan cek pemahamanmu.</p><div style="margin-top:15px">${btn('Mulai latihan','soft','practice')}</div></div></div></section><section><div class="section-title"><div><h2>Aktivitas terakhir</h2></div></div><div class="panel">${latest?`<div class="history-item"><div><strong>Latihan ExcelFun</strong><div class="small muted">${new Date(latest.date).toLocaleString('id-ID')}</div></div><span class="badge green">${latest.score}%</span></div>${btn('Lihat riwayat','outline','history')}`:`<div class="empty">Belum ada aktivitas.<br>Yuk, mulai latihan pertamamu!</div>${btn('Mulai latihan','primary','practice')}`}</div></section></div>`}</main>`;
-
+}
 
 function adminDashboard(){
   const users=Array.isArray(db.users)?db.users:[];
