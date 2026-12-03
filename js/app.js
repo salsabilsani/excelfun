@@ -265,7 +265,20 @@ function guidePage(){
 function developerPage(){
   return `<main class="container main info-page">
     <div class="info-heading"><div class="eyebrow">Tentang media</div><h1>Info Pengembang</h1><p>Informasi singkat mengenai media pembelajaran ExcelFun.</p></div>
-    <section class="panel developer-card"><div class="developer-mark">EF</div><div><h2>ExcelFun</h2><p class="developer-tagline">Belajar Excel Jadi Seru</p><p>ExcelFun merupakan media pembelajaran berbasis web yang dikembangkan untuk membantu siswa mempelajari materi dasar Microsoft Excel melalui penjelasan, contoh, latihan interaktif, dan umpan balik.</p></div></section>
+    <section class="panel developer-card">
+      <div class="developer-mark">EF</div>
+      <div>
+        <h2>ExcelFun</h2>
+        <p class="developer-tagline">Belajar Excel Jadi Seru</p>
+        <p>
+          ExcelFun merupakan media pembelajaran berbasis web
+          yang dikembangkan untuk membantu siswa mempelajari
+          materi dasar Microsoft Excel melalui penjelasan,
+          contoh, latihan interaktif, dan umpan balik.
+        </p>
+        <p><strong>Dikembangkan oleh:</strong> Salsabila Fitriasani</p>
+      </div>
+    </section>
     <section class="panel info-section"><h2>Informasi proyek</h2><div class="project-info"><div><span>Nama media</span><strong>ExcelFun</strong></div><div><span>Jenis media</span><strong>E-modul interaktif berbasis web</strong></div><div><span>Materi utama</span><strong>Rumus dasar Microsoft Excel</strong></div><div><span>Sasaran pengguna</span><strong>Siswa kelas X SMA</strong></div><div><span>Fitur pengguna</span><strong>Siswa, Guru, dan Admin</strong></div></div></section>
     <section class="panel info-section"><h2>Tujuan pengembangan</h2><p>Media ini dirancang agar siswa dapat mempelajari konsep dan rumus dasar Excel secara bertahap, mencoba latihan, serta melihat hasil belajarnya. Guru dapat mengelola materi dan soal, sedangkan Admin membantu mengelola akun serta akses pengguna.</p><p class="info-note">ExcelFun merupakan media pembelajaran. Microsoft Excel tetap digunakan sebagai aplikasi pengolah angka untuk praktik lebih lanjut.</p><div class="info-actions">${btn('Lihat petunjuk penggunaan','primary','guide')}${btn('Kembali ke halaman utama','outline',user()?.role==='admin'?'admin':user()?.role==='teacher'?'teacher':user()?'student':'landing')}</div></section>
   </main>`;
