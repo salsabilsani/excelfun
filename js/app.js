@@ -340,6 +340,41 @@ function adminDashboard(){
   </main>`;
 }
 
+
+function materials(){
+  const availableMaterials = db.materials.filter(
+    m => m.published !== false
+  );
+
+  return `
+    <main class="container main">
+      <div class="welcome">
+        <div>
+          <h1>Materi Pembelajaran</h1>
+          <p>Pilih materi Excel yang ingin kamu pelajari.</p>
+        </div>
+      </div>
+
+      <div class="feature-grid">
+        ${availableMaterials.map(m => `
+          <article class="feature">
+            <div class="feature-icon">${esc(m.icon || '▤')}</div>
+            <h3>${esc(m.title)}</h3>
+            <p>${esc(m.short || '')}</p>
+            ${btn('Pelajari materi','primary',`open-material:${m.id}`)}
+          </article>
+        `).join('')}
+      </div>
+
+      ${availableMaterials.length ? '' : `
+        <div class="panel empty">
+          Belum ada materi yang dipublikasikan.
+        </div>
+      `}
+    </main>
+  `;
+}
+
 function adminUsers(){
   if(user()?.role!=='admin')return `<main class="container main"><div class="panel"><h2>Akses ditolak</h2><p>Halaman ini hanya bisa dibuka oleh Admin.</p>${btn('Kembali','outline','admin')}</div></main>`;
   const users=Array.isArray(db.users)?db.users:[];
